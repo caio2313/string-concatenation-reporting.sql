@@ -1,0 +1,18 @@
+-- Challenge: The PADS
+-- Goal: Generate two distinct formatted lists using string manipulation and ordering logic.
+-- Database: MySQL 8.0
+
+SELECT CONCAT(occupations.name, '(', LEFT(occupations.occupation, 1), ')')
+FROM occupations
+order by name;
+
+SELECT CONCAT('There are a total of ', COUNT(occupations.occupation), ' ', LOWER(occupations.occupation), 's.')
+FROM occupations
+group by occupations.occupation 
+order by COUNT(occupation), occupation asc;
+
+/* ENGINEERING NOTE: 
+   Using CONCAT, LEFT, and LOWER demonstrates data standardization for analytical reporting. 
+   Sorting by both calculated counts and alphabetically ensures deterministic output, 
+   which is a mandatory practice to guarantee consistent data testing in pipelines.
+*/
